@@ -4,9 +4,11 @@ import '../styles/projectcard.css';
 // One card per row: image on the left; title, tags, links, then the description and result.
 const ProjectCard = ({ title, description, image, tags = [], result, links = [], note }) => (
   <div className="project-card">
-    <div className="project-card-media">
-      <img src={image} alt={title} className="project-card-image" loading="lazy" />
-    </div>
+    {image && (
+      <div className="project-card-media">
+        <img src={image} alt={title} className="project-card-image" loading="lazy" />
+      </div>
+    )}
     <div className="project-card-content-container">
       <h4 className="project-card-title">{title}</h4>
       {tags.length > 0 && (

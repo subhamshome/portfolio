@@ -2,3 +2,34 @@
     display: flex;
     flex-direction: column;
 }
+
+.project-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.project-tab {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.project-tab:hover {
+    color: var(--ink);
+    border-color: var(--accent-t);
+}
+
+.project-tab.active {
+    color: var(--ink);
+    border-color: var(--accent-t);
+    background: rgba(255, 255, 255, 0.06);
+}

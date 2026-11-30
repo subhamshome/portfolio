@@ -1,17 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import ProjectCard from './ProjectCard';
 import r2d2eht from '../assets/projects/r2d2eht.png';
-// import gnncal from '../assets/projects/gnncal.png';
 import '../styles/projects.css';
 
 import masters from '../assets/projects/masters.png';
 import opticdisc1 from '../assets/projects/opticdisc1.jpg';
+import whereabouts from '../assets/projects/whereabouts.png';
 import sdss from '../assets/projects/sdss.png';
 
 
 const Projects = () => {
     // Current PhD work first, then the strongest earlier projects.
-    const projectsData = [
+    const researchProjects = [
         {
         title: "R2D2 for event-horizon-scale imaging",
         description: "Adapting the R2D2 deep neural network series, a learned imaging approach from radio astronomy, to Event Horizon Telescope data. My work covers training data simulation, multi-GPU training and evaluation of the networks.",
@@ -19,13 +19,6 @@ const Projects = () => {
         tags: ['PyTorch','Deep Learning','VLBI','Inverse Problems','Slurm / HPC'],
         note: 'Ongoing PhD work. Code and results will be shared once they are public.'
         },
-        // {
-        // title: "Graph Neural Network based calibration of EHT Data",
-        // description: "A graph neural network for calibrating telescope gains in Event Horizon Telescope observations, with stations as nodes and baselines as edges. I am building the full pipeline from data ingestion to calibrated outputs.",
-        // image: gnncal,
-        // tags: ['PyTorch Geometric','GNNs','PyTorch Lightning','VLBI Calibration','Slurm / HPC'],
-        // note: 'Ongoing PhD work. Code and results will be shared once they are public.'
-        // },
         {
         title: "Wiener vs Huber Tomographic Reconstruction",
         description: "Compared Wiener and Huber-penalty tomographic reconstruction on simulated data; Huber cut MSE by 72% versus re-gridding.",
@@ -48,6 +41,20 @@ const Projects = () => {
         tags: ['MATLAB','Image Processing','Segmentation'],
         result: 'Dice 93.95% on Drishti-GS (published 2025)'
         },
+    ];
+
+    // Side projects: add new entries here (title, description, image optional, links, tags).
+    const sideProjects = [
+        {
+        title: "Whereabouts",
+        description: "A geography practice game. You see a country's outline, its flag, or both, and name the country, its capital, or both. It covers 250 places: countries, disputed or partly recognised places, and territories. Everything runs in the browser, with no server and no database.",
+        image: whereabouts,
+        links: [
+            // { label: "GitHub", href: "https://github.com/subhamshome/whereabouts" },
+            { label: "Live demo", href: "https://whereabouts-demo.netlify.app/" },
+        ],
+        tags: ['React', 'Vite', 'Python', 'Browser-only'],
+        },
         {
         title: "Sloan Digital Sky Survey DR14",
         description: "Classified galaxies, stars and quasars from SDSS DR14 with ensemble methods.",
@@ -60,12 +67,34 @@ const Projects = () => {
         },
     ];
 
+    const tabs = [
+        { id: 'research', label: 'Research Projects', data: researchProjects },
+        { id: 'side', label: 'Other Projects', data: sideProjects },
+    ];
+    const [active, setActive] = useState('research');
+    const current = tabs.find((t) => t.id === active);
+
     return (
-        <div className='project-cards'>
-          {projectsData.map((project) => (
-            <ProjectCard key={project.title} {...project} />
-          ))}
-        </div>
+        <>
+          <div className='project-tabs' role='tablist'>
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                role='tab'
+                aria-selected={active === t.id}
+                className={`project-tab ${active === t.id ? 'active' : ''}`}
+                onClick={() => setActive(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <div className='project-cards'>
+            {current.data.map((project) => (
+              <ProjectCard key={project.title} {...project} />
+            ))}
+          </div>
+        </>
       );
 }
 

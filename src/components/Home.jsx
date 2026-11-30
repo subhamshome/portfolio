@@ -9,7 +9,7 @@ import Skills from './Skills';
 import Projects from './Projects';
 import Timeline from "./Timeline";
 import Awards from './Awards';
-import Publications from './Publications';
+// import Publications from './Publications';
 import ResearchCard from './ResearchCard';
 
 const resume = `${process.env.PUBLIC_URL}/Subham_Shome_CV.pdf`;
@@ -97,13 +97,15 @@ const Home = () => {
                 <Timeline />
         </section>
 
+        {/* PUBLICATIONS-SECTION: hidden for now
         <section id='publications' className='sections-home publications-section'>
                 <h1 className='home-headers'>Publications</h1>
                 <Publications />
         </section>
+        */}
 
         <section id='projects' className='sections-home projects-section'>
-                <h1 className='home-headers'>Research Projects</h1>
+                <h1 className='home-headers'>Projects</h1>
                 <div className='projects-main'>
                         <Projects />
                 </div>
