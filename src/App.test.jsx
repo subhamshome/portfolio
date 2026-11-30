@@ -92,23 +92,28 @@ describe('content', () => {
     expect(screen.getByRole('button', { name: /show less/i })).toBeInTheDocument();
   });
 
-  test('projects: one card each, GitHub links except the private PhD project', () => {
+  test('projects: tabs, research shown by default, side projects on click', () => {
     const { container } = renderApp();
-    const cards = Array.from(container.querySelectorAll('.project-card'));
-    expect(cards).toHaveLength(4);
-    const withLink = cards.filter((card) => card.querySelector('a.project-card-button'));
-    expect(withLink).toHaveLength(3);
+    const cards = () => Array.from(container.querySelectorAll('.project-card'));
+    expect(screen.getByRole('tab', { name: 'Research Projects' })).toHaveAttribute('aria-selected', 'true');
+    expect(cards()).toHaveLength(3);
+    const withLink = cards().filter((card) => card.querySelector('a.project-card-button'));
+    expect(withLink).toHaveLength(2);
     withLink.forEach((card) =>
       expect(within(card).getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/github\.com\/subhamshome\//))
     );
     expect(screen.getByText(/R2D2 for event-horizon-scale imaging/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Other Projects' }));
+    expect(screen.getByRole('heading', { name: 'Whereabouts' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Live demo' })).toHaveAttribute('href', 'https://whereabouts-demo.netlify.app/');
+    expect(screen.getByText(/Sloan Digital Sky Survey DR14/)).toBeInTheDocument();
+    expect(cards()).toHaveLength(2);
   });
 
-  test('publications lists the paper with DOI and PDF links', () => {
+  test('publications section and nav link are hidden', () => {
     renderApp();
-    expect(screen.getByText(/Efficient Algorithm for Optic Disc Segmentation/i)).toBeInTheDocument();
-    screen.getAllByRole('link', { name: /Paper \(DOI\)/i }).forEach((a) => expect(a).toHaveAttribute('href', expect.stringContaining('doi.org')));
-    expect(screen.getByRole('link', { name: /^PDF$/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Efficient Algorithm for Optic Disc Segmentation/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^Publications$/i })).not.toBeInTheDocument();
   });
 
   test('skills are plain grouped chips with no scores or sizes', () => {

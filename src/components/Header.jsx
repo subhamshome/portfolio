@@ -94,9 +94,11 @@ const Header = () => {
         <a href="#timeline" className={`a ${scrolling ? 'scrolled-a' : ''}`} onClick={handleScrollToSection('timeline')}>
           Timeline
         </a>
+        {/* PUBLICATIONS-LINK: hidden for now
         <a href="#publications" className={`a ${scrolling ? 'scrolled-a' : ''}`} onClick={handleScrollToSection('publications')}>
           Publications
         </a>
+        */}
         <a href="#projects" className={`a ${scrolling ? 'scrolled-a' : ''}`} onClick={handleScrollToSection('projects')}>
           Projects
         </a>
@@ -144,9 +146,11 @@ const Header = () => {
             <a href="#timeline" className="scrolled-a" onClick={handleScrollToSection('timeline')}>
               Timeline
             </a>
+            {/* PUBLICATIONS-LINK: hidden for now
             <a href="#publications" className="scrolled-a" onClick={handleScrollToSection('publications')}>
               Publications
             </a>
+            */}
             <a href="#projects" className="scrolled-a" onClick={handleScrollToSection('projects')}>
               Projects
             </a>
