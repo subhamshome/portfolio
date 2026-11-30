@@ -26,4 +26,4 @@ jobs:
         run: |
           grep -q 'data-prerendered' build/index.html
           grep -q 'Subham SHOME' build/index.html
-          grep -q 'Publications' build/index.html
+          grep -q 'Research Projects' build/index.html
