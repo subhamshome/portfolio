@@ -50,8 +50,8 @@ const Projects = () => {
         description: "A geography practice game. You see a country's outline, its flag, or both, and name the country, its capital, or both. It covers 250 places: countries, disputed or partly recognised places, and territories. Everything runs in the browser, with no server and no database.",
         image: whereabouts,
         links: [
-            // { label: "GitHub", href: "https://github.com/subhamshome/whereabouts" },
-            { label: "Live demo", href: "https://whereabouts-demo.netlify.app/" },
+            { label: "GitHub", href: "https://github.com/subhamshome/whereabouts" },
+            { label: "Live demo", href: "https://whereabouts.subhamshome.com/" },
         ],
         tags: ['React', 'Vite', 'Python', 'Browser-only'],
         },
