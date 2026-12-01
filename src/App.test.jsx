@@ -105,7 +105,7 @@ describe('content', () => {
     expect(screen.getByText(/R2D2 for event-horizon-scale imaging/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Other Projects' }));
     expect(screen.getByRole('heading', { name: 'Whereabouts' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Live demo' })).toHaveAttribute('href', 'https://whereabouts-demo.netlify.app/');
+    expect(screen.getByRole('link', { name: 'Live demo' })).toHaveAttribute('href', 'https://whereabouts.subhamshome.com/');
     expect(screen.getByText(/Sloan Digital Sky Survey DR14/)).toBeInTheDocument();
     expect(cards()).toHaveLength(2);
   });
